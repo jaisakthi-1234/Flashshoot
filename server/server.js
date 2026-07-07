@@ -6,9 +6,31 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
+const Admin = require('./models/Admin');
+
+const seedDefaultAdmin = async () => {
+  try {
+    const adminCount = await Admin.countDocuments();
+    if (adminCount === 0) {
+      const defaultAdmin = new Admin({
+        name: 'Event Photo Admin',
+        email: process.env.ADMIN_EMAIL || 'admin@eventphoto.com',
+        password: process.env.ADMIN_PASSWORD || 'AdminPassword123'
+      });
+      await defaultAdmin.save();
+      console.log('Default admin seeded successfully');
+    } else {
+      console.log('Admin account already exists; skipping seed');
+    }
+  } catch (error) {
+    console.error(`Admin seeding failed: ${error.message}`);
+  }
+};
 
 // Connect to Database
-connectDB();
+connectDB().then(() => {
+  seedDefaultAdmin();
+});
 
 const app = express();
 
@@ -18,9 +40,21 @@ app.use(helmet({
 }));
 
 // CORS Configuration
-const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+const allowedOrigins = [
+  process.env.CLIENT_URL,
+  'https://flashshoott.netlify.app',
+  'http://localhost:5173',
+  'http://localhost:3000'
+].filter(Boolean);
+
 app.use(cors({
-  origin: clientUrl,
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error(`Origin ${origin} not allowed by CORS`));
+    }
+  },
   credentials: true
 }));
 

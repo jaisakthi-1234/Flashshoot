@@ -340,7 +340,7 @@ const Dashboard = () => {
                     <Box key={photo._id} sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
                       <Box
                         component="img"
-                        src={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${photo.thumbnailUrl}`}
+                        src={`${(import.meta.env.VITE_API_URL || 'https://flashshoot.onrender.com').replace(/\/$/, '')}${photo.thumbnailUrl}`}
                         alt={photo.originalName}
                         sx={{ width: 50, height: 50, borderRadius: 2, objectFit: 'cover', mr: 2, border: '1px solid', borderColor: 'divider' }}
                       />

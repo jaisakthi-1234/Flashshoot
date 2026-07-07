@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/login`, {
+      const response = await axios.post(`${(import.meta.env.VITE_API_URL || 'https://flashshoot.onrender.com').replace(/\/$/, '')}/api/auth/login`, {
         email,
         password
       });

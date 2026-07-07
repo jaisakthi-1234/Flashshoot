@@ -430,7 +430,7 @@ const EventGallery = () => {
                 <Box sx={{ position: 'relative' }}>
                   <CardMedia
                     component="img"
-                    image={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${photo.thumbnailUrl}`}
+                    image={`${(import.meta.env.VITE_API_URL || 'https://flashshoot.onrender.com').replace(/\/$/, '')}${photo.thumbnailUrl}`}
                     alt={photo.originalName}
                     sx={{ width: '100%', display: 'block', transition: 'transform 0.3s ease', '&:hover': { transform: 'scale(1.03)' } }}
                   />
@@ -604,7 +604,7 @@ const EventGallery = () => {
             >
               <Box
                 component="img"
-                src={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${photos[lightboxIndex].imageUrl}`}
+                src={`${(import.meta.env.VITE_API_URL || 'https://flashshoot.onrender.com').replace(/\/$/, '')}${photos[lightboxIndex].imageUrl}`}
                 alt={photos[lightboxIndex].originalName}
                 onClick={(e) => e.stopPropagation()} // Prevent closing lightbox when clicking image
                 sx={{
